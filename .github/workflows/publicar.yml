@@ -3,8 +3,8 @@ name: Publicar
 # Publicación con el flujo oficial de GitHub Pages, disparada al empujar a
 # main. Sin gh-pages, sin subir la carpeta a mano.
 #
-# Una sola vez, en el repositorio:
-#   Settings → Pages → Build and deployment → Source: GitHub Actions
+# No hay nada que configurar a mano: `configure-pages` con `enablement: true`
+# deja Pages habilitado y apuntando a Actions la primera vez que corre.
 
 on:
   push:
@@ -26,9 +26,9 @@ jobs:
     name: Construir
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -44,7 +44,12 @@ jobs:
       - name: Compilación
         run: npx vite build
 
+      # `enablement: true` habilita Pages y lo deja en modo Actions si el
+      # repositorio todavía no lo tiene. Sin esto, la primera publicación
+      # falla con «Get Pages site failed».
       - uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
       - uses: actions/upload-pages-artifact@v3
         with:

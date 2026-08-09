@@ -6,13 +6,23 @@ certificados que renovar, sin nada que le tengamos que pedir a nadie.
 
 **Dirección:** <https://ftranchet.github.io/workshop-cultura-emocional/>
 
-## Configuración, una sola vez
+## Configuración
 
-En el repositorio: **Settings → Pages → Build and deployment → Source:
-GitHub Actions**.
+Ninguna. El flujo usa `actions/configure-pages` con `enablement: true`, que
+habilita Pages y lo deja en modo Actions la primera vez que corre.
 
-No hace falta rama `gh-pages` ni nada más. El repositorio tiene que ser
-público: Pages gratuito lo requiere.
+Dos condiciones que sí hay que cumplir:
+
+- **La rama por defecto tiene que ser `main`**, que es la que dispara la
+  publicación (Settings → General → Default branch).
+- **El repositorio tiene que ser público.** Pages gratuito lo requiere.
+
+No hace falta rama `gh-pages` ni nada más.
+
+Si alguna vez la publicación falla con `Get Pages site failed`, es que
+`enablement` quedó en `false`: se habilita a mano desde
+**Settings → Pages → Build and deployment → Source: GitHub Actions** y vuelve
+a andar.
 
 ## Cómo funciona
 

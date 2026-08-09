@@ -46,11 +46,10 @@ Node 22.12 o mayor.
 ## Cómo se publica
 
 Se empuja a `main` y GitHub Actions publica. Nada más: ni `gh-pages`, ni
-subir carpetas a mano, ni certificados que renovar.
+subir carpetas a mano, ni certificados que renovar, ni configuración previa
+—el propio flujo habilita Pages la primera vez que corre.
 
-La primera vez hay que dejar la publicación configurada:
-**Settings → Pages → Source: GitHub Actions**. El detalle completo, y qué
-mirar cuando la página sale en blanco, está en
+El detalle, y qué mirar cuando la página sale en blanco, está en
 [`docs/tecnica/despliegue.md`](docs/tecnica/despliegue.md).
 
 ## Editar el mazo
