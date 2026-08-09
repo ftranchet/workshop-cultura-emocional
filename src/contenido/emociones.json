@@ -1,0 +1,426 @@
+{
+  "version": 1,
+  "emociones": [
+    {
+      "id": "des-a-gusto",
+      "mazo": "deseadas",
+      "invariable": true,
+      "formas": { "m": "A gusto", "f": "A gusto" },
+      "descripcion": "Que el trabajo y el entorno te resultan cómodos. Estás bien acá, sin tener que forzar nada."
+    },
+    {
+      "id": "des-abierto",
+      "mazo": "deseadas",
+      "invariable": false,
+      "formas": { "m": "Abierto", "f": "Abierta" },
+      "descripcion": "Que podés decir lo que pensás sin filtrarlo antes. Se nota cuando decís algo incómodo y la conversación sigue con normalidad."
+    },
+    {
+      "id": "des-acompanado",
+      "mazo": "deseadas",
+      "invariable": false,
+      "formas": { "m": "Acompañado", "f": "Acompañada" },
+      "descripcion": "Que no atravesás las cosas en soledad. Alguien está, aunque no pueda resolver nada."
+    },
+    {
+      "id": "des-agradecido",
+      "mazo": "deseadas",
+      "invariable": false,
+      "formas": { "m": "Agradecido", "f": "Agradecida" },
+      "descripcion": "Que valorás lo que tenés en este lugar."
+    },
+    {
+      "id": "des-alegre",
+      "mazo": "deseadas",
+      "invariable": true,
+      "formas": { "m": "Alegre", "f": "Alegre" },
+      "descripcion": "Que hay semanas en las que empezar el lunes no cuesta. Que se nota en el tono, no solo en los resultados."
+    },
+    {
+      "id": "des-apoyado",
+      "mazo": "deseadas",
+      "invariable": false,
+      "formas": { "m": "Apoyado", "f": "Apoyada" },
+      "descripcion": "Que alguien te respalda cuando hay costo. Frente a un cliente, frente a otra área, frente a un error."
+    },
+    {
+      "id": "des-atento",
+      "mazo": "deseadas",
+      "invariable": false,
+      "formas": { "m": "Atento", "f": "Atenta" },
+      "descripcion": "Presente de verdad, no a medias. Sin la cabeza en la próxima reunión o en la próxima tarea."
+    },
+    {
+      "id": "des-audaz",
+      "mazo": "deseadas",
+      "invariable": true,
+      "formas": { "m": "Audaz", "f": "Audaz" },
+      "descripcion": "Que te animás a lo que no está probado. Que proponer algo distinto no te cuesta reputación."
+    },
+    {
+      "id": "des-bienvenido",
+      "mazo": "deseadas",
+      "invariable": false,
+      "formas": { "m": "Bienvenido", "f": "Bienvenida" },
+      "descripcion": "Que hay un lugar para vos en este equipo. No que te toleran: que te esperaban."
+    },
+    {
+      "id": "des-conectado",
+      "mazo": "deseadas",
+      "invariable": false,
+      "formas": { "m": "Conectado", "f": "Conectada" },
+      "descripcion": "Que hay vínculo real con la gente, no solo trabajo compartido. Sabés algo de sus vidas y ellos de la tuya."
+    },
+    {
+      "id": "des-cuidado",
+      "mazo": "deseadas",
+      "invariable": false,
+      "formas": { "m": "Cuidado", "f": "Cuidada" },
+      "descripcion": "Que a alguien le importa cómo estás, no solo cómo rendís. Alguien nota cuando algo te pasa, aunque no lo digas."
+    },
+    {
+      "id": "des-curioso",
+      "mazo": "deseadas",
+      "invariable": false,
+      "formas": { "m": "Curioso", "f": "Curiosa" },
+      "descripcion": "Con ganas de preguntar y de averiguar. Que hacer preguntas está bien visto."
+    },
+    {
+      "id": "des-divertido",
+      "mazo": "deseadas",
+      "invariable": false,
+      "formas": { "m": "Divertido", "f": "Divertida" },
+      "descripcion": "Que hay lugar para pasarla bien mientras trabajás. Que reírse no es perder el tiempo."
+    },
+    {
+      "id": "des-empatico",
+      "mazo": "deseadas",
+      "invariable": false,
+      "formas": { "m": "Empático", "f": "Empática" },
+      "descripcion": "Que entendés lo que le pasa al otro antes de opinar. Se nota cuando alguien pregunta en vez de suponer."
+    },
+    {
+      "id": "des-energico",
+      "mazo": "deseadas",
+      "invariable": false,
+      "formas": { "m": "Enérgico", "f": "Enérgica" },
+      "descripcion": "Que tenés nafta para lo que viene. Que el trabajo te da energía en vez de sacártela."
+    },
+    {
+      "id": "des-escuchado",
+      "mazo": "deseadas",
+      "invariable": false,
+      "formas": { "m": "Escuchado", "f": "Escuchada" },
+      "descripcion": "Lo que decís es tenido en cuenta. Se nota cuando una idea tuya modifica decisiones."
+    },
+    {
+      "id": "des-incomodo",
+      "mazo": "deseadas",
+      "invariable": false,
+      "formas": { "m": "Incómodo", "f": "Incómoda" },
+      "descripcion": "La incomodidad de estar creciendo. Aparece cuando te dan un desafío que te queda un poco grande."
+    },
+    {
+      "id": "des-inquieto",
+      "mazo": "deseadas",
+      "invariable": false,
+      "formas": { "m": "Inquieto", "f": "Inquieta" },
+      "descripcion": "La inquietud que mueve. Las ganas de que las cosas sean distintas."
+    },
+    {
+      "id": "des-inspirado",
+      "mazo": "deseadas",
+      "invariable": false,
+      "formas": { "m": "Inspirado", "f": "Inspirada" },
+      "descripcion": "Que algo de acá te enciende. Que te vas de una reunión con ganas de hacer algo."
+    },
+    {
+      "id": "des-involucrado",
+      "mazo": "deseadas",
+      "invariable": false,
+      "formas": { "m": "Involucrado", "f": "Involucrada" },
+      "descripcion": "Que te llaman antes de decidir, no después. Que tu opinión llega a tiempo de cambiar algo."
+    },
+    {
+      "id": "des-libre",
+      "mazo": "deseadas",
+      "invariable": true,
+      "formas": { "m": "Libre", "f": "Libre" },
+      "descripcion": "Que decidís vos cómo hacer tu trabajo. Te dan el qué y confían en tu cómo."
+    },
+    {
+      "id": "des-orgulloso",
+      "mazo": "deseadas",
+      "invariable": false,
+      "formas": { "m": "Orgulloso", "f": "Orgullosa" },
+      "descripcion": "Que lo que hacés te representa. Que lo contás afuera sin bajar la voz."
+    },
+    {
+      "id": "des-querido",
+      "mazo": "deseadas",
+      "invariable": false,
+      "formas": { "m": "Querido", "f": "Querida" },
+      "descripcion": "Que te quieren, no solamente que te valoran. Si mañana no estuvieras, extrañarían a la persona, no al puesto."
+    },
+    {
+      "id": "des-rebelde",
+      "mazo": "deseadas",
+      "invariable": true,
+      "formas": { "m": "Rebelde", "f": "Rebelde" },
+      "descripcion": "La rebeldía que construye: la que cuestiona lo que hay. Que «siempre se hizo así» no cierra ninguna discusión."
+    },
+    {
+      "id": "des-relajado",
+      "mazo": "deseadas",
+      "invariable": false,
+      "formas": { "m": "Relajado", "f": "Relajada" },
+      "descripcion": "Que las cosas no se hacen un drama. Los problemas son problemas, no crisis."
+    },
+    {
+      "id": "des-respetado",
+      "mazo": "deseadas",
+      "invariable": false,
+      "formas": { "m": "Respetado", "f": "Respetada" },
+      "descripcion": "Que te tratan como a alguien que importa. Se nota sobre todo en cómo te hablan los días difíciles."
+    },
+    {
+      "id": "des-seguro",
+      "mazo": "deseadas",
+      "invariable": false,
+      "formas": { "m": "Seguro", "f": "Segura" },
+      "descripcion": "Que podés equivocarte sin que eso te cueste caro. Contar un error no es jugarse el puesto."
+    },
+    {
+      "id": "des-util",
+      "mazo": "deseadas",
+      "invariable": true,
+      "formas": { "m": "Útil", "f": "Útil" },
+      "descripcion": "Que lo que hacés le sirve a alguien. Que ves el efecto de tu trabajo en algún lado."
+    },
+    {
+      "id": "des-valiente",
+      "mazo": "deseadas",
+      "invariable": true,
+      "formas": { "m": "Valiente", "f": "Valiente" },
+      "descripcion": "Que decís lo que hay que decir. Se nota en las reuniones donde alguien nombra el problema real."
+    },
+    {
+      "id": "des-valorado",
+      "mazo": "deseadas",
+      "invariable": false,
+      "formas": { "m": "Valorado", "f": "Valorada" },
+      "descripcion": "Que lo que aportás se nota y alguien lo dice. Tu trabajo aparece en la conversación cuando vos no estás."
+    },
+
+    {
+      "id": "nod-a-la-defensiva",
+      "mazo": "noDeseadas",
+      "invariable": true,
+      "formas": { "m": "A la defensiva", "f": "A la defensiva" },
+      "descripcion": "Que estás cuidándote todo el tiempo. Cada pregunta suena a acusación."
+    },
+    {
+      "id": "nod-agotado",
+      "mazo": "noDeseadas",
+      "invariable": false,
+      "formas": { "m": "Agotado", "f": "Agotada" },
+      "descripcion": "Sin energía. No el cansancio de un día: el que no se resuelve durmiendo el fin de semana."
+    },
+    {
+      "id": "nod-ajeno",
+      "mazo": "noDeseadas",
+      "invariable": false,
+      "formas": { "m": "Ajeno", "f": "Ajena" },
+      "descripcion": "Que esto no es tuyo. Se habla de «nosotros» y no te sentís parte de ese nosotros."
+    },
+    {
+      "id": "nod-ansioso",
+      "mazo": "noDeseadas",
+      "invariable": false,
+      "formas": { "m": "Ansioso", "f": "Ansiosa" },
+      "descripcion": "Que la cabeza va más rápido que los hechos. Anticipás problemas que todavía no pasaron y que probablemente no pasen."
+    },
+    {
+      "id": "nod-asustado",
+      "mazo": "noDeseadas",
+      "invariable": false,
+      "formas": { "m": "Asustado", "f": "Asustada" },
+      "descripcion": "Miedo. A un jefe, a perder el trabajo, a que se note algo."
+    },
+    {
+      "id": "nod-avergonzado",
+      "mazo": "noDeseadas",
+      "invariable": false,
+      "formas": { "m": "Avergonzado", "f": "Avergonzada" },
+      "descripcion": "Que preferirías que no te hubieran visto. Un error, una pregunta, algo que dijiste."
+    },
+    {
+      "id": "nod-bloqueado",
+      "mazo": "noDeseadas",
+      "invariable": false,
+      "formas": { "m": "Bloqueado", "f": "Bloqueada" },
+      "descripcion": "Que algo te frena y no depende de vos. Esperás una firma, una decisión, un permiso."
+    },
+    {
+      "id": "nod-cerrado",
+      "mazo": "noDeseadas",
+      "invariable": false,
+      "formas": { "m": "Cerrado", "f": "Cerrada" },
+      "descripcion": "Que te guardás lo que pensás. Ya calculaste que no vale la pena decirlo."
+    },
+    {
+      "id": "nod-con-bronca",
+      "mazo": "noDeseadas",
+      "invariable": true,
+      "formas": { "m": "Con bronca", "f": "Con bronca" },
+      "descripcion": "Enojo con algo o con alguien de acá. No es un exabrupto: es la señal de que algo se rompió."
+    },
+    {
+      "id": "nod-confundido",
+      "mazo": "noDeseadas",
+      "invariable": false,
+      "formas": { "m": "Confundido", "f": "Confundida" },
+      "descripcion": "Que no entendés qué se espera de vos. Cada uno te dice algo distinto."
+    },
+    {
+      "id": "nod-desanimado",
+      "mazo": "noDeseadas",
+      "invariable": false,
+      "formas": { "m": "Desanimado", "f": "Desanimada" },
+      "descripcion": "Que se te fueron las ganas. Venías con entusiasmo y algo lo fue apagando."
+    },
+    {
+      "id": "nod-desbordado",
+      "mazo": "noDeseadas",
+      "invariable": false,
+      "formas": { "m": "Desbordado", "f": "Desbordada" },
+      "descripcion": "Que no llegás. Que es más de lo que entra en el día."
+    },
+    {
+      "id": "nod-en-duda",
+      "mazo": "noDeseadas",
+      "invariable": true,
+      "formas": { "m": "En duda", "f": "En duda" },
+      "descripcion": "Que dudás de que esto tenga sentido. Del proyecto, de la empresa, de por qué estás acá."
+    },
+    {
+      "id": "nod-en-la-incertidumbre",
+      "mazo": "noDeseadas",
+      "invariable": true,
+      "formas": { "m": "En la incertidumbre", "f": "En la incertidumbre" },
+      "descripcion": "Que no sabés qué va a pasar. Con el proyecto, con el equipo, con tu puesto."
+    },
+    {
+      "id": "nod-estancado",
+      "mazo": "noDeseadas",
+      "invariable": false,
+      "formas": { "m": "Estancado", "f": "Estancada" },
+      "descripcion": "Que hace meses estás en el mismo lugar. Nadie te frena: simplemente no pasa nada."
+    },
+    {
+      "id": "nod-frustrado",
+      "mazo": "noDeseadas",
+      "invariable": false,
+      "formas": { "m": "Frustrado", "f": "Frustrada" },
+      "descripcion": "Que querés que algo avance y no avanza. Empujás, volvés a empujar, y sigue en el mismo lugar."
+    },
+    {
+      "id": "nod-impotente",
+      "mazo": "noDeseadas",
+      "invariable": true,
+      "formas": { "m": "Impotente", "f": "Impotente" },
+      "descripcion": "Que nada de lo que hagas cambia algo."
+    },
+    {
+      "id": "nod-incapaz",
+      "mazo": "noDeseadas",
+      "invariable": true,
+      "formas": { "m": "Incapaz", "f": "Incapaz" },
+      "descripcion": "Que esto te queda grande. No es que la tarea sea difícil: es que creés que no vas a poder."
+    },
+    {
+      "id": "nod-incomodo",
+      "mazo": "noDeseadas",
+      "invariable": false,
+      "formas": { "m": "Incómodo", "f": "Incómoda" },
+      "descripcion": "La incomodidad que no lleva a ningún lado. La que solo desgasta."
+    },
+    {
+      "id": "nod-indiferente",
+      "mazo": "noDeseadas",
+      "invariable": true,
+      "formas": { "m": "Indiferente", "f": "Indiferente" },
+      "descripcion": "Que a nadie le importa. O que a vos ya dejó de importarte."
+    },
+    {
+      "id": "nod-inferior",
+      "mazo": "noDeseadas",
+      "invariable": true,
+      "formas": { "m": "Inferior", "f": "Inferior" },
+      "descripcion": "Que valés menos que el resto. Hay conversaciones donde ya sabés que tu opinión pesa menos."
+    },
+    {
+      "id": "nod-inquieto",
+      "mazo": "noDeseadas",
+      "invariable": false,
+      "formas": { "m": "Inquieto", "f": "Inquieta" },
+      "descripcion": "La inquietud que no te deja parar. Ruido de fondo, sin dirección."
+    },
+    {
+      "id": "nod-inseguro",
+      "mazo": "noDeseadas",
+      "invariable": false,
+      "formas": { "m": "Inseguro", "f": "Insegura" },
+      "descripcion": "Que dudás de vos, no de la tarea. La tarea la entendés; lo que no sabés es si estás a la altura."
+    },
+    {
+      "id": "nod-intimidado",
+      "mazo": "noDeseadas",
+      "invariable": false,
+      "formas": { "m": "Intimidado", "f": "Intimidada" },
+      "descripcion": "Que hay alguien que con solo estar te achica. No hace falta que te diga nada."
+    },
+    {
+      "id": "nod-invisible",
+      "mazo": "noDeseadas",
+      "invariable": true,
+      "formas": { "m": "Invisible", "f": "Invisible" },
+      "descripcion": "Que nadie se acuerda de que existís. No hay conflicto: hay ausencia."
+    },
+    {
+      "id": "nod-juzgado",
+      "mazo": "noDeseadas",
+      "invariable": false,
+      "formas": { "m": "Juzgado", "f": "Juzgada" },
+      "descripcion": "Que te evalúan antes de escucharte. Ya sabés qué van a pensar antes de decir la primera palabra."
+    },
+    {
+      "id": "nod-ofendido",
+      "mazo": "noDeseadas",
+      "invariable": false,
+      "formas": { "m": "Ofendido", "f": "Ofendida" },
+      "descripcion": "Que te faltaron el respeto. Puede haber sido un chiste; el efecto es el mismo."
+    },
+    {
+      "id": "nod-rebelde",
+      "mazo": "noDeseadas",
+      "invariable": true,
+      "formas": { "m": "Rebelde", "f": "Rebelde" },
+      "descripcion": "La rebeldía que quema en vez de mover. Oponerse por oponerse, sin propuesta de fondo."
+    },
+    {
+      "id": "nod-solo",
+      "mazo": "noDeseadas",
+      "invariable": false,
+      "formas": { "m": "Solo", "f": "Sola" },
+      "descripcion": "Que estás con esto vos y nadie más. Hay gente alrededor pero no te acompaña nadie."
+    },
+    {
+      "id": "nod-vigilado",
+      "mazo": "noDeseadas",
+      "invariable": false,
+      "formas": { "m": "Vigilado", "f": "Vigilada" },
+      "descripcion": "Que te miran cada paso. No es que te acompañen: es que no confían."
+    }
+  ]
+}

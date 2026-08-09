@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "consignas": [
+    { "contexto": "Check-in de reunión", "texto": "¿Cómo llegás a esta reunión?" },
+    { "contexto": "Check-in semanal", "texto": "¿Cómo venís esta semana?" },
+    { "contexto": "Anuncio de cambio", "texto": "¿Cómo te hace sentir esta noticia?" },
+    { "contexto": "Retrospectiva", "texto": "¿Cómo te sentiste durante este proyecto?" },
+    { "contexto": "Cultura deseada", "texto": "¿Cómo querés sentirte trabajando acá?" },
+    { "contexto": "Empatía de líder", "texto": "¿Cómo creés que se siente tu equipo?" },
+    { "contexto": "Cierre de sesión", "texto": "¿Cómo te vas de este encuentro?" },
+    { "contexto": "Ingreso de gente nueva", "texto": "¿Cómo querés sentirte en tus primeros 90 días?" }
+  ]
+}

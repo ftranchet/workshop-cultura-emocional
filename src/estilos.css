@@ -1,0 +1,226 @@
+@import "tailwindcss";
+
+/*
+  Dirección visual (ver docs/producto/prd.md §7)
+
+  1. Sin semáforo. Las dos listas comparten fondo y estructura. Si se las
+     distingue es por temperatura —arena tibia contra gris azulado frío—,
+     nunca por verde y rojo: verde y rojo convierten «Con bronca» en una
+     respuesta incorrecta.
+  2. La palabra es el objeto. El mayor peso tipográfico de toda la aplicación
+     es la palabra de la carta abierta.
+  3. Densidad honesta. Que la palabra completa se vea entera le gana a
+     cualquier consideración estética.
+  4. Movimiento mínimo. 150–200 ms, solo al abrir y cerrar carta.
+*/
+
+@theme {
+  --color-papel: #fbf9f5;
+  --color-papel-hundido: #f4f0e8;
+  --color-tinta: #1c1a17;
+  --color-tinta-suave: #5a544c;
+  /* Bordes de control: 3,5:1 sobre papel. La barra es más alta de lo habitual. */
+  --color-borde-control: #8b857c;
+  /* Separadores decorativos, no controles. */
+  --color-linea: #d9d2c7;
+
+  --color-arena: #f2e8d8;
+  --color-arena-borde: #dcc9a8;
+  --color-arena-fuerte: #8a5a2b;
+
+  --color-frio: #e7ecf2;
+  --color-frio-borde: #c6d2dd;
+  --color-frio-fuerte: #3f5a73;
+
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
+
+  --radius-carta: 0.875rem;
+}
+
+/* Temperatura por mazo. Nunca verde y rojo. */
+[data-mazo="deseadas"] {
+  --superficie: var(--color-arena);
+  --superficie-borde: var(--color-arena-borde);
+  --acento: var(--color-arena-fuerte);
+}
+
+[data-mazo="noDeseadas"] {
+  --superficie: var(--color-frio);
+  --superficie-borde: var(--color-frio-borde);
+  --acento: var(--color-frio-fuerte);
+}
+
+:root {
+  --superficie: var(--color-arena);
+  --superficie-borde: var(--color-arena-borde);
+  --acento: var(--color-tinta);
+  color-scheme: light;
+}
+
+html {
+  background-color: var(--color-papel);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-papel);
+  color: var(--color-tinta);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: none;
+}
+
+/* Foco visible en todo control. Recorrido completo por teclado. */
+:where(a, button, input, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--acento);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@utility salto-al-contenido {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+}
+
+.salto-al-contenido:focus {
+  left: 0.5rem;
+  top: 0.5rem;
+  z-index: 60;
+  background: var(--color-papel);
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--color-tinta);
+  border-radius: 6px;
+}
+
+/* --------------------------------------------------------------- carta */
+
+.carta {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  min-height: 4.5rem;
+  background: var(--color-papel);
+  border: 1px solid var(--color-borde-control);
+  border-radius: var(--radius-carta);
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.carta[data-elegida="true"] {
+  background: var(--superficie);
+  border-color: var(--acento);
+  /* El estado no se codifica solo con color: relleno + tilde + peso de borde. */
+  border-width: 2px;
+}
+
+.carta-palabra {
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: left;
+  padding: 0.75rem 3.25rem 0.75rem 0.875rem;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+  border-radius: var(--radius-carta);
+  /* Densidad honesta: la palabra se ve completa, nunca recortada. */
+  overflow-wrap: break-word;
+  hyphens: none;
+  text-wrap: balance;
+}
+
+.carta-palabra[data-largo="media"] {
+  font-size: 0.95rem;
+}
+.carta-palabra[data-largo="larga"] {
+  font-size: 0.875rem;
+}
+
+.carta-circulo {
+  position: absolute;
+  right: 0.125rem;
+  top: 50%;
+  transform: translateY(-50%);
+  /* Área táctil mínima 44 × 44 px, aunque el círculo dibujado sea menor. */
+  width: 2.75rem;
+  height: 2.75rem;
+  display: grid;
+  place-items: center;
+  background: none;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  color: var(--acento);
+}
+
+.circulo-dibujo {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  border: 2px solid var(--color-borde-control);
+  background: var(--color-papel);
+  display: grid;
+  place-items: center;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.carta[data-elegida="true"] .circulo-dibujo {
+  border-color: var(--acento);
+  border-width: 3px;
+  background: var(--acento);
+  color: var(--color-papel);
+}
+
+/* -------------------------------------------------------- carta abierta */
+
+dialog.carta-abierta {
+  width: min(34rem, 100vw);
+  max-width: 100vw;
+  max-height: 100dvh;
+  height: auto;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: var(--color-papel);
+  color: var(--color-tinta);
+  border-radius: 1.25rem;
+}
+
+dialog.carta-abierta::backdrop {
+  background: rgb(28 26 23 / 0.55);
+}
+
+@media (max-width: 40rem) {
+  dialog.carta-abierta {
+    width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+  }
+}
+
+/* ------------------------------------------------------------- utilidad */
+
+.enlace {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

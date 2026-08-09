@@ -1,0 +1,46 @@
+name: Una mejora
+description: Proponer un cambio en el producto.
+title: "[mejora] "
+labels: ["mejora"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Antes de escribir: mirá
+        [lo que no se construye](../blob/main/docs/producto/lo-que-no-se-construye.md).
+        Si el pedido está en esa lista, la respuesta ya está escrita ahí.
+
+        El criterio rector del repositorio es que **toda decisión que agregue
+        una pieza a mantener está mal, aunque mejore la experiencia**.
+
+  - type: textarea
+    id: problema
+    attributes:
+      label: Qué problema resuelve
+      description: Empezá por lo que pasa en una sesión real, no por la solución.
+    validations:
+      required: true
+
+  - type: textarea
+    id: propuesta
+    attributes:
+      label: Qué proponés
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: costos
+    attributes:
+      label: Qué agrega
+      description: Marcá lo que corresponda. Cualquiera de estas hace la propuesta mucho más difícil de aceptar.
+      options:
+        - label: Una dependencia nueva
+        - label: Algo que corra en un servidor
+        - label: Guardar o enviar datos de las personas
+        - label: Contar, agregar o graficar respuestas
+        - label: Nada de lo anterior
+
+  - type: textarea
+    id: alternativa
+    attributes:
+      label: Qué pasa si no se hace

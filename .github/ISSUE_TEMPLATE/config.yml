@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Cómo llevar una sesión
+    url: https://github.com/ftranchet/workshop-cultura-emocional/blob/main/docs/facilitacion/guia-de-facilitacion.md
+    about: Consignas, tres o cinco, qué mirar y qué no decir.
+  - name: Editar el mazo sin saber programar
+    url: https://github.com/ftranchet/workshop-cultura-emocional/blob/main/docs/contenido/como-editar-el-mazo.md
+    about: El paso a paso para corregir una descripción desde el navegador.
+  - name: Dinamic
+    url: https://www.dinamic.com.ar/
+    about: Para cualquier consulta que no sea sobre la herramienta.

@@ -1,0 +1,46 @@
+name: Verificar
+
+on:
+  pull_request:
+  push:
+    branches-ignore: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verificar-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verificar:
+    name: Tipos, pruebas y compilación
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Tipos
+        run: npm run tipos
+
+      - name: Pruebas del dominio
+        run: npm run prueba
+
+      - name: Compilación
+        run: npx vite build
+
+      - name: La ruta base quedó bien
+        run: |
+          # El error número uno al publicar en GitHub Pages: si `base` no
+          # coincide con el repositorio, la página carga en blanco.
+          grep -q '/workshop-cultura-emocional/assets/' dist/index.html
+          test -f dist/.nojekyll
+          grep -q '"scope":"/workshop-cultura-emocional/"' dist/manifest.webmanifest
+          grep -q '"start_url":"/workshop-cultura-emocional/"' dist/manifest.webmanifest

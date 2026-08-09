@@ -1,0 +1,46 @@
+name: Algo no funciona
+description: Reportar un error en la aplicación.
+title: "[error] "
+labels: ["error"]
+body:
+  - type: textarea
+    id: que-pasa
+    attributes:
+      label: Qué pasa
+      description: Qué esperabas y qué pasó en cambio.
+    validations:
+      required: true
+
+  - type: textarea
+    id: pasos
+    attributes:
+      label: Cómo repetirlo
+      placeholder: |
+        1. Abrir el enlace
+        2. Elegir…
+        3. …
+    validations:
+      required: true
+
+  - type: input
+    id: dispositivo
+    attributes:
+      label: Dispositivo y navegador
+      placeholder: "iPhone 13, Safari · Android, Chrome · escritorio, Firefox"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: contexto
+    attributes:
+      label: Contexto
+      options:
+        - label: Pasó durante una sesión con un equipo
+        - label: Estaba en navegación privada
+        - label: Estaba sin conexión o con señal mala
+        - label: Probé recargar la página y sigue pasando
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Captura o cualquier otra cosa
