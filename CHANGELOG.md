@@ -15,6 +15,11 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
 - La flecha de volver vive en un solo componente (`BotonVolver`), en vez de
   repetida en cada pantalla que la usa.
+- **`Sobre DINAMIC` en Configuración** trae el texto nuevo: qué hace la
+  consultora y en qué campos.
+- El nombre de la consultora se escribe **DINAMIC**, en mayúsculas, en toda la
+  aplicación y en la documentación. El dominio `dinamic.com.ar`, las claves de
+  almacenamiento y los nombres de archivo no cambian.
 
 ## [1.1.1] — 2026-08-10
 

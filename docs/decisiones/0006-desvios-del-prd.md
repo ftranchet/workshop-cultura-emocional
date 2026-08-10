@@ -97,7 +97,7 @@ venía usando en todas las pantallas anteriores. La flecha vuelve a
 
 ## Lo que quedó sin construir, por diseño
 
-- **Etapa 6 del PRD** —una sesión con un equipo interno de Dinamic antes de
+- **Etapa 6 del PRD** —una sesión con un equipo interno de DINAMIC antes de
   usarla con un cliente— no es código. Está en la
   [lista de pruebas manuales](../tecnica/pruebas.md) como la prueba que no
   reemplaza ninguna.

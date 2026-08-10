@@ -4,7 +4,7 @@
 
 ## Contexto
 
-La herramienta tiene que poder usarla cualquier persona de Dinamic mañana, sin
+La herramienta tiene que poder usarla cualquier persona de DINAMIC mañana, sin
 pedirle permiso a nadie. No hay equipo de sistemas que la sostenga.
 
 ## Decisión

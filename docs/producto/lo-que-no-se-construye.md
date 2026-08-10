@@ -29,7 +29,7 @@ contempladas en el modelo de datos: `Trato` es extensible a `"n"` y la clave
 - Genera tendencias de clima.
 - Pide una cuenta.
 - Exige datos personales.
-- Envía selecciones a Dinamic por defecto.
+- Envía selecciones a DINAMIC por defecto.
 
 ## Por qué
 

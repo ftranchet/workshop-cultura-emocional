@@ -115,4 +115,4 @@ La lista está en [accesibilidad](accesibilidad.md#cómo-verificar).
 
 ## La prueba que no reemplaza ninguna
 
-Una sesión con un equipo interno de Dinamic antes de usarla con un cliente.
+Una sesión con un equipo interno de DINAMIC antes de usarla con un cliente.

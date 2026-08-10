@@ -9,7 +9,7 @@ Quien facilita junta lo que llegó al chat del equipo y lo lleva a la conversaci
 
 Eso es todo el producto.
 
-Es una herramienta que existe en un enlace. Sin backend, sin base de datos, sin cuentas, sin panel, sin dependencia del equipo de sistemas de la consultora. Cualquier persona de Dinamic la usa mañana sin pedirle permiso a nadie. Toda decisión de diseño que agregue una pieza a mantener está mal, aunque mejore la experiencia.
+Es una herramienta que existe en un enlace. Sin backend, sin base de datos, sin cuentas, sin panel, sin dependencia del equipo de sistemas de la consultora. Cualquier persona de DINAMIC la usa mañana sin pedirle permiso a nadie. Toda decisión de diseño que agregue una pieza a mantener está mal, aunque mejore la experiencia.
 
 ---
 
@@ -41,7 +41,7 @@ Que un equipo tenga una conversación concreta sobre cómo se siente o cómo qui
 - Generar tendencias de clima.
 - Pedir una cuenta.
 - Exigir datos personales.
-- Enviar selecciones a Dinamic por defecto.
+- Enviar selecciones a DINAMIC por defecto.
 
 ---
 
@@ -265,7 +265,7 @@ Ruta `#/config`, accesible desde cualquier pantalla.
 - Cómo preferís que te hablemos.
 - Borrar mis datos de este dispositivo, con confirmación.
 - Versión de la aplicación.
-- Enlace a Dinamic y breve explicacion de la empresa.
+- Enlace a DINAMIC y breve explicacion de la empresa.
 
 ---
 
@@ -524,7 +524,7 @@ Cada etapa termina en algo mostrable. No pasar a la siguiente sin cumplir la con
 **Etapa 5 — Producción.** Aplicación web progresiva, íconos, dominio, prueba con datos móviles y en modo avión.
 *Listo cuando:* funciona en modo avión después de una visita previa.
 
-**Etapa 6 — Prueba real.** Una sesión con un equipo interno de Dinamic antes de usarla con un cliente.
+**Etapa 6 — Prueba real.** Una sesión con un equipo interno de DINAMIC antes de usarla con un cliente.
 
 ---
 

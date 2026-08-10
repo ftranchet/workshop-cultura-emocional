@@ -9,7 +9,7 @@ conversación.
 **La aplicación:** <https://ftranchet.github.io/workshop-cultura-emocional/>
 
 Sin backend, sin base de datos, sin cuentas, sin panel. Todo lo que se elige
-vive en el navegador de quien lo elige. Nada se envía a Dinamic.
+vive en el navegador de quien lo elige. Nada se envía a DINAMIC.
 
 ---
 
@@ -81,7 +81,7 @@ chat. Cómo llevar una sesión está en
 Código bajo [licencia MIT](LICENSE).
 
 El contenido de `src/contenido/` —los sesenta términos con sus
-descripciones— es de Dinamic y se comparte bajo
+descripciones— es de DINAMIC y se comparte bajo
 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es).
 El repositorio es público porque GitHub Pages gratuito lo requiere; esa
 curaduría, no el código, es el activo del producto.

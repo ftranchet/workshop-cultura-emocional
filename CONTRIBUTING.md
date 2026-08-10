@@ -4,7 +4,7 @@
 
 **Toda decisión que agregue una pieza a mantener está mal, aunque mejore la
 experiencia.** No es una frase de efecto: es lo que hace que cualquier persona
-de Dinamic pueda usar esta herramienta mañana sin pedirle permiso a nadie.
+de DINAMIC pueda usar esta herramienta mañana sin pedirle permiso a nadie.
 
 Antes de proponer algo, dos lecturas cortas:
 
@@ -77,7 +77,7 @@ que conversar.
 
 ## Revisión
 
-Los pull requests los revisa alguien de Dinamic. La verificación automática
+Los pull requests los revisa alguien de DINAMIC. La verificación automática
 —tipos, pruebas, compilación y la ruta base— corre sola y bloquea la
 publicación si falla.
 

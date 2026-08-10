@@ -107,7 +107,7 @@ export default function Config({
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-tinta-suave">
             Todo lo que elegís vive en este dispositivo. No hay cuentas, no hay
-            servidor y nada se envía a Dinamic.
+            servidor y nada se envía a DINAMIC.
           </p>
           <Boton
             variante="secundario"
@@ -122,13 +122,13 @@ export default function Config({
 
         <section>
           <h2 className="text-sm font-bold uppercase tracking-wide text-tinta-suave">
-            Sobre Dinamic
+            Sobre DINAMIC
           </h2>
           <p className="mt-2 leading-relaxed text-tinta">
-            En Dinamic ayudamos a las personas y organizaciones a crecer de
-            manera sostenida. Trabajamos con equipos en cultura, liderazgo y
-            desarrollo, y esta herramienta es una de las que usamos en nuestros
-            encuentros.
+            En DINAMIC ayudamos a las personas y organizaciones a crecer de
+            manera sostenida aplicando metodologías y herramientas en los campos
+            de la estrategia, cultura, procesos y tecnología. Esta herramienta
+            es una de las que usamos en nuestros encuentros.
           </p>
           <a
             className="enlace mt-3 inline-block font-semibold"
