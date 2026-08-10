@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Boton from "../componentes/Boton";
+import BotonVolver from "../componentes/BotonVolver";
 import Confirmacion from "../componentes/Confirmacion";
 import {
   FECHA_BUILD,
@@ -24,26 +25,7 @@ export default function Config({
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-lg flex-col px-5 pb-8 pt-3">
       <div className="flex items-center gap-2">
-        <button
-          type="button"
-          onClick={() => ir(volverA)}
-          aria-label="Volver"
-          className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-tinta hover:bg-papel-hundido"
-        >
-          <svg
-            viewBox="0 0 24 24"
-            width="22"
-            height="22"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M15 5l-7 7 7 7" />
-          </svg>
-        </button>
+        <BotonVolver onClick={() => ir(volverA)} />
         <h1 className="text-xl font-bold text-tinta">Configuración</h1>
       </div>
 

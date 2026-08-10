@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import Bandeja from "../componentes/Bandeja";
+import BotonVolver from "../componentes/BotonVolver";
 import Carta from "../componentes/Carta";
 import CartaAbierta from "../componentes/CartaAbierta";
 import { ComodinElegido, ComodinVacio } from "../componentes/CartaComodin";
@@ -92,26 +93,7 @@ export default function Seleccion({ mazo, ir }: Props) {
     <div data-mazo={mazo} className="flex min-h-dvh flex-col bg-papel">
       <header className="sticky top-0 z-20 border-b border-linea bg-papel/95 backdrop-blur supports-[backdrop-filter]:bg-papel/85">
         <div className="mx-auto flex w-full max-w-3xl items-center gap-2 px-3 py-2">
-          <button
-            type="button"
-            onClick={() => ir(atras)}
-            aria-label="Volver"
-            className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-tinta hover:bg-papel-hundido"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              width="22"
-              height="22"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M15 5l-7 7 7 7" />
-            </svg>
-          </button>
+          <BotonVolver onClick={() => ir(atras)} />
 
           <p className="min-w-0 flex-1 truncate text-sm text-tinta-suave">
             {seleccion.consigna}

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import Boton from "../componentes/Boton";
 import BotonConfig from "../componentes/BotonConfig";
+import BotonVolver from "../componentes/BotonVolver";
 import PieDinamic from "../componentes/PieDinamic";
 import {
   compartirImagen,
@@ -70,7 +71,11 @@ export default function Cartas({ ir }: { ir: (ruta: Ruta) => void }) {
 
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-lg flex-col px-5 pb-8 pt-3">
-      <div className="flex justify-end">
+      {/* La flecha vuelve un paso, a la última grilla; `Volver a elegir` vuelve
+          al principio del recorrido. Son dos cosas distintas y por eso están
+          las dos. */}
+      <div className="flex items-center justify-between">
+        <BotonVolver onClick={() => ir("noDeseadas")} />
         <BotonConfig />
       </div>
 

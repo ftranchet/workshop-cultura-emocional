@@ -33,7 +33,7 @@ src/
   componentes/
     Carta.tsx  GrillaCartas.tsx  CartaAbierta.tsx  Contador.tsx
     Bandeja.tsx  CartaComodin.tsx  Confirmacion.tsx  Boton.tsx
-    BotonConfig.tsx  PieDinamic.tsx
+    BotonConfig.tsx  BotonVolver.tsx  PieDinamic.tsx
   pantallas/
     Trato.tsx  Bienvenida.tsx  Consigna.tsx  Seleccion.tsx
     Cartas.tsx  Mostrar.tsx  Config.tsx

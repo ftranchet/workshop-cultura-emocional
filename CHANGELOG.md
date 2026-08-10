@@ -2,6 +2,20 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## [Sin publicar]
+
+### Agregado
+
+- **Flecha de volver en la pantalla de cartas**, en la esquina superior
+  izquierda, igual que en las pantallas anteriores. Vuelve un paso, a
+  `No quiero sentirme`; `Volver a elegir` sigue llevando al principio del
+  recorrido.
+
+### Cambiado
+
+- La flecha de volver vive en un solo componente (`BotonVolver`), en vez de
+  repetida en cada pantalla que la usa.
+
 ## [1.1.1] — 2026-08-10
 
 Auditoría de código y documentación. Sin cambios de alcance.

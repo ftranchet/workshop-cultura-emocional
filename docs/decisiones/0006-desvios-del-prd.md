@@ -88,6 +88,13 @@ porque ahí el requisito es literalmente «máximo contraste».
 uso. El PRD pide que la indicación «no vuelva» pero no le asigna clave. Se
 borra junto con el resto desde Configuración.
 
+**13. La pantalla de cartas tiene la flecha de volver en la esquina.**
+El PRD dibuja la pantalla 5.6 con `Volver a elegir` como única salida hacia
+atrás. Ese botón vuelve al principio del recorrido, no un paso: quien entra a
+ver sus cartas y quiere corregir la última lista se encuentra sin el gesto que
+venía usando en todas las pantallas anteriores. La flecha vuelve a
+`No quiero sentirme` y `Volver a elegir` sigue haciendo lo que dice el PRD.
+
 ## Lo que quedó sin construir, por diseño
 
 - **Etapa 6 del PRD** —una sesión con un equipo interno de Dinamic antes de
