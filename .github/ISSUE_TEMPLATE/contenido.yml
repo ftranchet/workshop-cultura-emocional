@@ -7,7 +7,7 @@ body:
     attributes:
       value: |
         El contenido es el activo del producto. Antes de abrir esto, mirá la
-        [guía de redacción](../blob/main/docs/contenido/guia-de-redaccion.md).
+        [guía de redacción](https://github.com/ftranchet/workshop-cultura-emocional/blob/main/docs/contenido/guia-de-redaccion.md).
 
         Si el cambio ya lo tenés claro, editar
         `src/contenido/emociones.json` y abrir un pull request es más rápido

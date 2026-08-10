@@ -9,22 +9,27 @@ ejecución.
 
 ```
 src/
+  main.tsx                  monta la aplicación
+  App.tsx                   ruta → pantalla, y el único que escribe `paso`
+  estilos.css               tokens de los dos temas
   contenido/
     emociones.json          60 términos
     consignas.json          8 ejemplos
   dominio/                  sin React, se prueba sin navegador
     tipos.ts
-    constantes.ts           URL_APP, versión, límites, colores del lienzo
+    constantes.ts           URL_APP, versión, límites, colores de barra
     emociones.ts            carga del contenido y orden alfabético
+    seleccion.ts            qué está elegido, cuántas y cuáles se comparten
     almacenamiento.ts       lectura, escritura, validación
     enlace.ts               lectura de parámetros de la dirección
     ruteo.ts                hash ↔ pantalla ↔ paso
+    tema.ts                 resolución de claro / oscuro / automático
     compartir.ts            armado del texto y dibujo de la imagen
     __pruebas__/
   estado/
     contexto.tsx            el único estado compartido
     ruta.ts                 hook de ruteo por hash
-    tema.ts                 resuelve claro/oscuro y lo estampa en <html>
+    tema.ts                 aplica el tema resuelto al documento
   componentes/
     Carta.tsx  GrillaCartas.tsx  CartaAbierta.tsx  Contador.tsx
     Bandeja.tsx  CartaComodin.tsx  Confirmacion.tsx  Boton.tsx
@@ -49,6 +54,16 @@ duplicaría la parte difícil.
 Un solo contexto (`estado/contexto.tsx`) con tres cosas: la preferencia de
 trato, la de apariencia y la selección en curso. Todo lo demás es local a la
 pantalla.
+
+El contexto **guarda** el estado; no decide nada sobre él. Qué está elegido en
+un mazo, en qué orden, cuántas son y si una palabra propia se puede agregar
+son reglas de producto y viven en `dominio/seleccion.ts`, donde se prueban sin
+navegador.
+
+**`paso` lo escribe un solo lugar: `App.tsx`**, a partir de la ruta. Las
+pantallas navegan y nada más. Cuando lo escribían también las pantallas, la
+bienvenida terminaba pisando el paso guardado y el botón
+`Seguir donde quedaste` no aparecía nunca.
 
 ```ts
 type Seleccion = {
@@ -138,6 +153,22 @@ caché no se entera hasta que el trabajador se renueve.
 
 `start_url` y `scope` son iguales a la ruta base. Si no, el trabajador de
 servicio registra fuera de alcance y la aplicación no funciona sin conexión.
+
+## Los tres literales duplicados
+
+Hay tres cosas que, por necesidad, viven en más de un archivo:
+
+| Qué | Dónde | Por qué no se puede unificar |
+|---|---|---|
+| La ruta base | `vite.config.ts` y dentro de `URL_APP` | Vite la resuelve al compilar |
+| La clave del tema y los colores de barra | `index.html` y `dominio/` | El script de arranque corre antes de que exista un módulo que importar |
+| La paleta clara | `estilos.css` y `dominio/compartir.ts` | El lienzo no lee CSS |
+
+Ninguna se puede eliminar; las tres están vigiladas por
+`dominio/__pruebas__/coherencia.prueba.ts`, que falla si se separan. Sin esas
+pruebas la divergencia es silenciosa: el tema deja de recordarse, la página
+sale en blanco al publicar o la imagen compartida deja de parecerse a la
+pantalla.
 
 ## Apariencia
 

@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { tamanoDePalabra, textoCompartido } from "../compartir";
+import {
+  partirEnLineas,
+  tamanoDePalabra,
+  textoCompartido,
+  unirPalabras,
+} from "../compartir";
 
 const EJEMPLO = {
   consigna: "¿Cómo querés sentirte trabajando acá?",
@@ -48,6 +53,77 @@ describe("texto compartido", () => {
     expect(textoCompartido({ consigna: "", deseadas: [], noDeseadas: [] })).toBe(
       "— Workshop de cultura emocional por: www.dinamic.com.ar",
     );
+  });
+});
+
+describe("corte de líneas de la imagen", () => {
+  /** Medidor de ancho fijo: diez píxeles por carácter. */
+  const medir = (texto: string) => texto.length * 10;
+
+  it("corta por espacios", () => {
+    expect(partirEnLineas(medir, "uno dos tres cuatro", 100)).toEqual([
+      "uno dos",
+      "tres",
+      "cuatro",
+    ]);
+  });
+
+  it("corta por caracteres una palabra que no entra", () => {
+    // Un comodín de cuarenta letras sin espacios, o una consigna pegada.
+    // Sin esto el texto se dibuja fuera del panel y se va del lienzo.
+    const lineas = partirEnLineas(medir, "a".repeat(25), 100);
+    expect(lineas).toEqual(["aaaaaaaaaa", "aaaaaaaaaa", "aaaaa"]);
+    for (const linea of lineas) expect(medir(linea)).toBeLessThanOrEqual(100);
+  });
+
+  it("nunca devuelve una línea más ancha que el máximo", () => {
+    const texto = `${"x".repeat(40)} corta ${"y".repeat(63)} fin`;
+    for (const linea of partirEnLineas(medir, texto, 100)) {
+      expect(medir(linea)).toBeLessThanOrEqual(100);
+    }
+  });
+
+  it("no pierde ni inventa caracteres", () => {
+    // Se compara sin espacios: un corte por caracteres parte una palabra al
+    // medio y ahí no hay espacio que reponer.
+    const texto = "hola mundo larguísimo pero legible";
+    const sinEspacios = (t: string) => t.replace(/\s+/g, "");
+    expect(sinEspacios(partirEnLineas(medir, texto, 90).join(""))).toBe(
+      sinEspacios(texto),
+    );
+  });
+
+  it("llena cada línea antes de pasar a la siguiente", () => {
+    expect(partirEnLineas(medir, "hola mundo corto", 100)).toEqual([
+      "hola mundo",
+      "corto",
+    ]);
+  });
+
+  it("con texto vacío no devuelve líneas", () => {
+    expect(partirEnLineas(medir, "", 100)).toEqual([]);
+    expect(partirEnLineas(medir, "   ", 100)).toEqual([]);
+  });
+
+  it("tolera un ancho ridículo sin colgarse", () => {
+    expect(partirEnLineas(medir, "abc", 1)).toEqual(["a", "b", "c"]);
+  });
+});
+
+describe("separador de palabras en la imagen", () => {
+  it("deja el punto pegado a la palabra que lo precede", () => {
+    // Así nunca queda un «·» solo al principio de una línea.
+    expect(unirPalabras(["Abierto", "Libre", "Valorado"])).toBe(
+      "Abierto · Libre · Valorado",
+    );
+    expect(unirPalabras(["Libre"])).toBe("Libre");
+    expect(unirPalabras([])).toBe("");
+  });
+
+  it("el separador viaja con su palabra al cortar en líneas", () => {
+    const medir = (t: string) => t.length * 10;
+    const lineas = partirEnLineas(medir, unirPalabras(["uno", "dos", "tres"]), 100);
+    expect(lineas.some((l) => l.trim() === "·")).toBe(false);
   });
 });
 

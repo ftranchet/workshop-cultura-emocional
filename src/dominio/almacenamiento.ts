@@ -12,17 +12,21 @@ export const CLAVE_TEMA = "dinamic.emociones.tema.v1";
  * En navegación privada de algunos navegadores el almacenamiento falla.
  * La aplicación tiene que seguir funcionando en memoria, así que toda
  * lectura y escritura pasa por acá y nada tira una excepción hacia afuera.
+ *
+ * La memoria manda mientras dura la pestaña, y guarda también los borrados
+ * —el `null`—. Si el disco acepta una escritura y rechaza la siguiente, o
+ * rechaza un borrado, lo último que hizo la persona es lo que vale: al revés,
+ * «Borrar mis datos» parecería no haber hecho nada.
  */
-const enMemoria = new Map<string, string>();
+const enMemoria = new Map<string, string | null>();
 
 function leerCrudo(clave: string): string | null {
+  if (enMemoria.has(clave)) return enMemoria.get(clave) ?? null;
   try {
-    const valor = window.localStorage.getItem(clave);
-    if (valor !== null) return valor;
+    return window.localStorage.getItem(clave);
   } catch {
-    /* sigue en memoria */
+    return null;
   }
-  return enMemoria.get(clave) ?? null;
 }
 
 function escribirCrudo(clave: string, valor: string): void {
@@ -35,7 +39,7 @@ function escribirCrudo(clave: string, valor: string): void {
 }
 
 function borrarCrudo(clave: string): void {
-  enMemoria.delete(clave);
+  enMemoria.set(clave, null);
   try {
     window.localStorage.removeItem(clave);
   } catch {
@@ -105,7 +109,7 @@ const PASOS: Paso[] = [
   "cartas",
 ];
 
-export function normalizarConsigna(valor: unknown): string {
+function normalizarConsigna(valor: unknown): string {
   if (typeof valor !== "string") return "";
   return valor.replace(/\s+/g, " ").trim().slice(0, MAX_CONSIGNA);
 }
@@ -182,11 +186,7 @@ export function leerSeleccion(): Seleccion | null {
 }
 
 export function escribirSeleccion(seleccion: Seleccion): void {
-  try {
-    escribirCrudo(CLAVE_ACTUAL, JSON.stringify(seleccion));
-  } catch {
-    /* nada que hacer */
-  }
+  escribirCrudo(CLAVE_ACTUAL, JSON.stringify(seleccion));
 }
 
 /** Config → "Borrar mis datos de este dispositivo". */

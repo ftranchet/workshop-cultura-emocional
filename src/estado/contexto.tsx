@@ -21,9 +21,13 @@ import {
   recortarConsigna,
   seleccionInicial,
 } from "../dominio/almacenamiento";
-import { MAX_COMODINES_POR_MAZO } from "../dominio/constantes";
-import { compararPalabras, emocionPorId, formaDe } from "../dominio/emociones";
 import { parametrosDeEnlace } from "../dominio/enlace";
+import {
+  cantidadDe as cantidadDeSeleccion,
+  elegidasDe as elegidasDeSeleccion,
+  hayProgreso as hayProgresoEn,
+  puedeAgregarComodin,
+} from "../dominio/seleccion";
 import type {
   Elegida,
   Mazo,
@@ -58,7 +62,6 @@ type ValorContexto = {
   cantidadDe: (mazo: Mazo) => number;
   hayProgreso: boolean;
 
-  reiniciarSeleccion: () => void;
   borrarDatos: () => void;
 
   pistaPendiente: boolean;
@@ -171,14 +174,9 @@ export function ProveedorApp({ children }: { children: ReactNode }) {
   const agregarComodin = useCallback(
     (mazo: Mazo, texto: string) => {
       const limpio = normalizarComodin(texto);
-      if (!limpio) return false;
       let agregado = false;
       actualizar((previa) => {
-        const delMazo = previa.comodines.filter((c) => c.mazo === mazo);
-        const repetido = delMazo.some(
-          (c) => c.texto.toLocaleLowerCase("es") === limpio.toLocaleLowerCase("es"),
-        );
-        if (repetido || delMazo.length >= MAX_COMODINES_POR_MAZO) return previa;
+        if (!puedeAgregarComodin(previa, mazo, limpio)) return previa;
         agregado = true;
         return { ...previa, comodines: [...previa.comodines, { mazo, texto: limpio }] };
       });
@@ -200,46 +198,16 @@ export function ProveedorApp({ children }: { children: ReactNode }) {
   );
 
   const elegidasDe = useCallback(
-    (mazo: Mazo): Elegida[] => {
-      const desdeCartas: Elegida[] = [];
-      for (const id of seleccion[mazo]) {
-        const emocion = emocionPorId(id);
-        if (!emocion) continue;
-        desdeCartas.push({
-          tipo: "emocion",
-          id,
-          palabra: formaDe(emocion, tratoEfectivo),
-        });
-      }
-      const desdeComodines: Elegida[] = seleccion.comodines
-        .filter((c) => c.mazo === mazo)
-        .map((c) => ({ tipo: "comodin", texto: c.texto, palabra: c.texto }));
-
-      // Las palabras propias van en la lista, entre las demás.
-      return [...desdeCartas, ...desdeComodines].sort((a, b) =>
-        compararPalabras(a.palabra, b.palabra),
-      );
-    },
+    (mazo: Mazo): Elegida[] => elegidasDeSeleccion(seleccion, mazo, tratoEfectivo),
     [seleccion, tratoEfectivo],
   );
 
   const cantidadDe = useCallback(
-    (mazo: Mazo) =>
-      seleccion[mazo].length +
-      seleccion.comodines.filter((c) => c.mazo === mazo).length,
+    (mazo: Mazo) => cantidadDeSeleccion(seleccion, mazo),
     [seleccion],
   );
 
-  const hayProgreso =
-    seleccion.paso !== "bienvenida" ||
-    seleccion.deseadas.length > 0 ||
-    seleccion.noDeseadas.length > 0 ||
-    seleccion.comodines.length > 0 ||
-    seleccion.consigna !== "";
-
-  const reiniciarSeleccion = useCallback(() => {
-    setSeleccion(seleccionInicial());
-  }, []);
+  const hayProgreso = hayProgresoEn(seleccion);
 
   const borrarDatos = useCallback(() => {
     borrarTodo();
@@ -273,7 +241,6 @@ export function ProveedorApp({ children }: { children: ReactNode }) {
       elegidasDe,
       cantidadDe,
       hayProgreso,
-      reiniciarSeleccion,
       borrarDatos,
       pistaPendiente,
       descartarPista,
@@ -294,7 +261,6 @@ export function ProveedorApp({ children }: { children: ReactNode }) {
       elegidasDe,
       cantidadDe,
       hayProgreso,
-      reiniciarSeleccion,
       borrarDatos,
       pistaPendiente,
       descartarPista,

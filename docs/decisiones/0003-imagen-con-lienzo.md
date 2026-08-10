@@ -23,6 +23,14 @@ El código está en `dominio/compartir.ts`.
 - Hay que esperar `document.fonts.ready` antes de dibujar o el texto sale con
   la tipografía equivocada. Está resuelto y comentado en el código.
 - Cambiar el diseño de la imagen es cambiar código, no CSS. Es el costo.
+- Hay que resolver a mano lo que un navegador da gratis. El corte de líneas
+  cae por caracteres cuando una palabra no entra —una consigna larga sin
+  espacios, un comodín de cuarenta letras— y el tamaño de palabra baja un
+  escalón mientras el contenido no entre en el alto del lienzo. Sin las dos
+  cosas el texto se dibuja fuera del panel o por debajo del pie de marca, y la
+  imagen que llega al chat sale rota. Está cubierto por pruebas.
+- La paleta clara queda repetida en `estilos.css` y en `compartir.ts`, porque
+  el lienzo no lee CSS. `coherencia.prueba.ts` falla si se separan.
 - La misma prohibición de semáforo aplica en la imagen: los dos bloques se
   distinguen por temperatura —arena tibia contra gris azulado frío—, nunca por
   verde y rojo. Es una imagen que va a un grupo de trabajo; si *Con bronca*

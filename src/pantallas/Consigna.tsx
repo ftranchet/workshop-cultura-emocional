@@ -19,7 +19,7 @@ const EJEMPLOS = (consignasJson as { consignas: Ejemplo[] }).consignas;
  * facilita para ese equipo y ese día.
  */
 export default function Consigna({ ir }: { ir: (ruta: Ruta) => void }) {
-  const { seleccion, fijarConsigna, fijarMax, fijarPaso } = useApp();
+  const { seleccion, fijarConsigna, fijarMax } = useApp();
   const [copiado, setCopiado] = useState(false);
 
   async function copiarEnlace() {
@@ -128,10 +128,7 @@ export default function Consigna({ ir }: { ir: (ruta: Ruta) => void }) {
       <div className="pt-2">
         <Boton
           ancho
-          onClick={() => {
-            fijarPaso("deseadas");
-            ir("deseadas");
-          }}
+          onClick={() => ir("deseadas")}
         >
           Comenzar
         </Boton>

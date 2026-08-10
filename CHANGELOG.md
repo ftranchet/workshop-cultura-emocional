@@ -2,6 +2,54 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## [1.1.1] — 2026-08-10
+
+Auditoría de código y documentación. Sin cambios de alcance.
+
+### Corregido
+
+- **`Seguir donde quedaste` no aparecía nunca.** La bienvenida guardaba su
+  propio paso, así que volver a abrir el enlace pelado pisaba el único dato
+  que hacía falta para ofrecer el botón. Ahora `paso` lo escribe un solo
+  lugar, `App.tsx`, y solo para las pantallas del recorrido.
+- **La imagen compartida se salía del lienzo.** Una consigna larga sin
+  espacios o una palabra propia de cuarenta letras se dibujaban fuera del
+  panel y quedaban cortadas por el borde; con muchas palabras, el segundo
+  bloque se metía debajo del pie de marca. El corte de líneas ahora cae por
+  caracteres cuando hace falta y el tamaño de palabra baja hasta que el
+  contenido entra.
+- El separador `·` podía quedar solo al principio de una línea de la imagen.
+- Cambiar de pantalla dejaba la página desplazada donde estaba la anterior:
+  entrar a Configuración desde una grilla aterrizaba en la mitad.
+- Configuración volvía al paso guardado y no a la pantalla desde la que se
+  abrió.
+- Los bordes de la imagen habían quedado con los valores anteriores a la
+  corrección de contraste de 1.1.0.
+- Si el disco aceptaba una escritura y rechazaba la siguiente, o rechazaba un
+  borrado, ganaba el valor viejo: `Borrar mis datos` podía parecer no haber
+  hecho nada.
+
+### Cambiado
+
+- Las reglas de qué está elegido, cuántas son y si una palabra propia se puede
+  agregar pasaron del contexto de React a `dominio/seleccion.ts`, donde se
+  prueban sin navegador.
+- La resolución del tema pasó a `dominio/tema.ts` por el mismo motivo.
+- Los enlaces de las plantillas de issue y de pull request son absolutos.
+
+### Agregado
+
+- `coherencia.prueba.ts`: vigila los literales que viven en más de un archivo
+  —la ruta base, la clave y los colores del tema en `index.html`, la paleta
+  del lienzo, las claves de almacenamiento documentadas—. Sin esas pruebas la
+  divergencia es silenciosa.
+- Pruebas de `dominio/seleccion.ts`, de `dominio/tema.ts`, del corte de líneas
+  del lienzo y del almacenamiento sin disco. De 39 a 80.
+
+### Eliminado
+
+- `palabrasDe` y `reiniciarSeleccion`, que no usaba nadie.
+
 ## [1.1.0] — 2026-08-10
 
 ### Agregado

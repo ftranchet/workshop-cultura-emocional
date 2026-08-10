@@ -64,11 +64,20 @@ export function rutaDePaso(paso: Paso): Ruta {
   }
 }
 
-/** La inversa, para guardar dónde está la persona sin inventar pasos nuevos. */
-export function pasoDeRuta(ruta: Ruta): Paso | null {
+/**
+ * Qué paso guardar cuando la persona está en esta pantalla, o `null` si la
+ * pantalla no es progreso.
+ *
+ * **La bienvenida no es progreso**, y por eso devuelve `null`. Guardarla
+ * borraría el único dato que hace falta para ofrecer `Seguir donde quedaste`:
+ * volver a abrir el enlace pelado pisaría el paso guardado con `bienvenida` y
+ * el botón no aparecería nunca.
+ *
+ * Configuración y modo mostrar tampoco: se entra y se sale de ellas sin
+ * moverse del lugar del recorrido donde estaba la persona.
+ */
+export function pasoAGuardar(ruta: Ruta): Paso | null {
   switch (ruta) {
-    case "bienvenida":
-      return "bienvenida";
     case "consigna":
       return "consigna";
     case "deseadas":

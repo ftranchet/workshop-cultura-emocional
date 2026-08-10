@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import Bienvenida from "./pantallas/Bienvenida";
 import Cartas from "./pantallas/Cartas";
 import Config from "./pantallas/Config";
@@ -8,18 +8,35 @@ import Seleccion from "./pantallas/Seleccion";
 import Trato from "./pantallas/Trato";
 import { useApp } from "./estado/contexto";
 import { useRuta } from "./estado/ruta";
-import { pasoDeRuta } from "./dominio/ruteo";
+import { pasoAGuardar, type Ruta } from "./dominio/ruteo";
 
 export default function App() {
   const { trato, fijarPaso } = useApp();
   const { ruta, ir } = useRuta();
 
+  // De dónde se venía, para que Configuración devuelva exactamente ahí.
+  // Se calcula durante el render y no en un efecto: Configuración necesita el
+  // valor en su primer render, y los efectos corren después.
+  const anterior = useRef<Ruta>("bienvenida");
+  const actual = useRef<Ruta>(ruta);
+  if (actual.current !== ruta) {
+    anterior.current = actual.current;
+    actual.current = ruta;
+  }
+
   // El paso guardado sigue a la pantalla: recargar en cualquier punto
-  // devuelve al mismo lugar con la misma selección.
+  // devuelve al mismo lugar con la misma selección. Es el único lugar que
+  // escribe `paso`; las pantallas navegan y nada más.
   useEffect(() => {
-    const paso = pasoDeRuta(ruta);
+    const paso = pasoAGuardar(ruta);
     if (paso) fijarPaso(paso);
   }, [ruta, fijarPaso]);
+
+  // Cambiar de pantalla empieza arriba. Sin esto, entrar a Configuración
+  // desde una grilla desplazada aterriza en la mitad de la página.
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, [ruta]);
 
   // La preferencia de trato se pregunta una sola vez y antes que nada.
   // Configuración queda accesible igual, para poder borrar datos sin haber
@@ -40,7 +57,7 @@ export default function App() {
     case "mostrar":
       return <Mostrar ir={ir} />;
     case "config":
-      return <Config ir={ir} />;
+      return <Config ir={ir} volverA={anterior.current} />;
     case "trato":
       return <Trato onListo={() => ir("bienvenida", true)} />;
     default:

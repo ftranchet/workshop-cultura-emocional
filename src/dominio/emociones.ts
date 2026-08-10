@@ -48,16 +48,6 @@ export function emocionesDeMazo(mazo: Mazo, trato: Trato): Emocion[] {
     .sort((a, b) => compararPalabras(formaDe(a, trato), formaDe(b, trato)));
 }
 
-/** Convierte una lista de ids en palabras, en la forma de trato pedida. */
-export function palabrasDe(ids: string[], trato: Trato): string[] {
-  const palabras: string[] = [];
-  for (const id of ids) {
-    const emocion = porId.get(id);
-    if (emocion) palabras.push(formaDe(emocion, trato));
-  }
-  return palabras;
-}
-
 /** Los ids que existen en el contenido. Sirve para descartar basura guardada. */
 export function idsValidos(ids: unknown, mazo: Mazo): string[] {
   if (!Array.isArray(ids)) return [];

@@ -7,7 +7,7 @@ body:
     attributes:
       value: |
         Antes de escribir: mirá
-        [lo que no se construye](../blob/main/docs/producto/lo-que-no-se-construye.md).
+        [lo que no se construye](https://github.com/ftranchet/workshop-cultura-emocional/blob/main/docs/producto/lo-que-no-se-construye.md).
         Si el pedido está en esa lista, la respuesta ya está escrita ahí.
 
         El criterio rector del repositorio es que **toda decisión que agregue

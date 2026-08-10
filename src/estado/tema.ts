@@ -1,14 +1,9 @@
 import { useEffect } from "react";
 import { COLOR_BARRA } from "../dominio/constantes";
-import type { Tema, TemaResuelto } from "../dominio/tipos";
+import { resolverTema } from "../dominio/tema";
+import type { Tema } from "../dominio/tipos";
 
 const CONSULTA = "(prefers-color-scheme: dark)";
-
-export function resolverTema(tema: Tema): TemaResuelto {
-  if (tema !== "auto") return tema;
-  if (typeof window === "undefined" || !window.matchMedia) return "claro";
-  return window.matchMedia(CONSULTA).matches ? "oscuro" : "claro";
-}
 
 /**
  * Estampa el tema resuelto en `<html>` y ajusta el color de la barra del
@@ -23,13 +18,14 @@ export function useAplicarTema(tema: Tema): void {
     const medio = window.matchMedia(CONSULTA);
 
     const aplicar = () => {
-      const resuelto = resolverTema(tema);
+      const resuelto = resolverTema(tema, medio.matches);
       document.documentElement.setAttribute("data-tema", resuelto);
       const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
       if (meta) meta.content = COLOR_BARRA[resuelto];
     };
 
     aplicar();
+    // Solo hay que escuchar al sistema cuando se lo está siguiendo.
     if (tema !== "auto") return;
 
     medio.addEventListener("change", aplicar);

@@ -22,7 +22,7 @@ import { useApp } from "../estado/contexto";
  * descargar no funcionan, siempre se puede mantener presionado y guardar.
  */
 export default function Cartas({ ir }: { ir: (ruta: Ruta) => void }) {
-  const { seleccion, elegidasDe, fijarPaso } = useApp();
+  const { seleccion, elegidasDe } = useApp();
   const lienzo = useRef<HTMLCanvasElement>(null);
   const [blob, setBlob] = useState<Blob | null>(null);
   const [aviso, setAviso] = useState("");
@@ -33,10 +33,6 @@ export default function Cartas({ ir }: { ir: (ruta: Ruta) => void }) {
     noDeseadas: elegidasDe("noDeseadas").map((e) => e.palabra),
   };
   const clave = `${datos.consigna}|${datos.deseadas.join(",")}|${datos.noDeseadas.join(",")}`;
-
-  useEffect(() => {
-    fijarPaso("cartas");
-  }, [fijarPaso]);
 
   useEffect(() => {
     let vigente = true;

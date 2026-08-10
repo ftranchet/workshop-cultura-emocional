@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { hashDeRuta, pasoDeRuta, rutaDeHash, rutaDePaso } from "../ruteo";
+import { hashDeRuta, pasoAGuardar, rutaDeHash, rutaDePaso } from "../ruteo";
 
 describe("ruteo por hash", () => {
   it("reconoce las ocho pantallas", () => {
@@ -49,9 +49,20 @@ describe("paso guardado", () => {
     expect(rutaDePaso("bienvenida")).toBe("bienvenida");
   });
 
-  it("no inventa pasos para las pantallas que no son del recorrido", () => {
-    expect(pasoDeRuta("config")).toBeNull();
-    expect(pasoDeRuta("mostrar")).toBeNull();
-    expect(pasoDeRuta("deseadas")).toBe("deseadas");
+  it("guarda el paso de las pantallas del recorrido", () => {
+    expect(pasoAGuardar("consigna")).toBe("consigna");
+    expect(pasoAGuardar("deseadas")).toBe("deseadas");
+    expect(pasoAGuardar("noDeseadas")).toBe("noDeseadas");
+    expect(pasoAGuardar("cartas")).toBe("cartas");
+  });
+
+  it("no guarda paso para las pantallas que no son progreso", () => {
+    // La bienvenida es el caso importante: si se guardara, volver a abrir el
+    // enlace pelado pisaría el paso y `Seguir donde quedaste` no aparecería
+    // nunca.
+    expect(pasoAGuardar("bienvenida")).toBeNull();
+    expect(pasoAGuardar("config")).toBeNull();
+    expect(pasoAGuardar("mostrar")).toBeNull();
+    expect(pasoAGuardar("trato")).toBeNull();
   });
 });

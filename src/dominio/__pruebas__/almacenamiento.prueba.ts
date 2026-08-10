@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
+  borrarTodo,
+  escribirTema,
+  escribirTrato,
+  leerSeleccion,
+  leerTema,
+  leerTrato,
   normalizarComodin,
   recortarConsigna,
   seleccionInicial,
@@ -63,6 +69,33 @@ describe("validar la selección guardada", () => {
     });
     expect(validada?.comodines).toHaveLength(4);
     expect(validada?.comodines.filter((c) => c.mazo === "deseadas")).toHaveLength(3);
+  });
+});
+
+describe("almacenamiento sin disco", () => {
+  // Estas pruebas corren en Node, sin `window`: es exactamente el caso de la
+  // navegación privada donde `localStorage` no está disponible. La aplicación
+  // tiene que seguir funcionando en memoria.
+  it("recuerda dentro de la sesión aunque no haya dónde guardar", () => {
+    escribirTrato("f");
+    expect(leerTrato()).toBe("f");
+    escribirTema("oscuro");
+    expect(leerTema()).toBe("oscuro");
+  });
+
+  it("un borrado se recuerda tan bien como una escritura", () => {
+    escribirTema("oscuro");
+    escribirTema("auto"); // «auto» se guarda borrando la clave
+    expect(leerTema()).toBe("auto");
+  });
+
+  it("borrar todo deja el dispositivo como recién llegado", () => {
+    escribirTrato("m");
+    escribirTema("claro");
+    borrarTodo();
+    expect(leerTrato()).toBeNull();
+    expect(leerTema()).toBe("auto");
+    expect(leerSeleccion()).toBeNull();
   });
 });
 

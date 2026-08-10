@@ -40,7 +40,6 @@ export default function Seleccion({ mazo, ir }: Props) {
     quitarComodin,
     elegidasDe,
     cantidadDe,
-    fijarPaso,
     pistaPendiente,
     descartarPista,
   } = useApp();
@@ -86,9 +85,7 @@ export default function Seleccion({ mazo, ir }: Props) {
   }
 
   function avanzar() {
-    fijarPaso(mazo === "deseadas" ? "noDeseadas" : "cartas");
     ir(siguiente);
-    window.scrollTo({ top: 0 });
   }
 
   return (
@@ -97,10 +94,7 @@ export default function Seleccion({ mazo, ir }: Props) {
         <div className="mx-auto flex w-full max-w-3xl items-center gap-2 px-3 py-2">
           <button
             type="button"
-            onClick={() => {
-              fijarPaso(mazo === "deseadas" ? "consigna" : "deseadas");
-              ir(atras);
-            }}
+            onClick={() => ir(atras)}
             aria-label="Volver"
             className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-tinta hover:bg-papel-hundido"
           >

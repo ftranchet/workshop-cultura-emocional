@@ -12,10 +12,13 @@ navegador. Cubren lo que puede romperse en silencio:
 | Archivo | Qué protege |
 |---|---|
 | `emociones.prueba.ts` | Sesenta términos, treinta por mazo, sin identificadores repetidos, prefijo correcto, invariables coherentes, las tres palabras que están en los dos mazos, descripciones sin marca de género y de dos oraciones como máximo. Orden alfabético con `localeCompare('es')`, igual en las dos formas de trato. |
-| `compartir.prueba.ts` | El formato exacto del texto compartido, la omisión de la consigna vacía, la línea de distribución, el tamaño de palabra adaptativo. |
+| `compartir.prueba.ts` | El formato exacto del texto compartido, la omisión de la consigna vacía, la línea de distribución, el tamaño de palabra adaptativo. El corte de líneas del lienzo: por espacios, y por caracteres cuando una palabra no entra. |
+| `seleccion.prueba.ts` | Qué está elegido en un mazo y en qué orden, las palabras propias mezcladas entre las demás, el límite de tres por mazo, el rechazo de repetidas sin importar mayúsculas ni acentos. |
+| `tema.prueba.ts` | Automático sigue al sistema; una elección explícita le gana. |
+| `coherencia.prueba.ts` | Los literales que viven en más de un archivo: la ruta base, la clave y los colores del tema en `index.html`, la paleta del lienzo, las claves de almacenamiento documentadas. |
 | `enlace.prueba.ts` | Lectura de `c` y `n` antes y después del `#`, valores inválidos ignorados, recorte a 140 caracteres, ida y vuelta con `construirEnlace`. |
 | `almacenamiento.prueba.ts` | Que una selección guardada por otra versión se descarte en lugar de romper, que se tiren los identificadores inexistentes o de otro mazo, el límite de tres comodines por mazo, el tema guardado. |
-| `ruteo.prueba.ts` | Las ocho rutas, la consulta ignorada, la caída a bienvenida ante cualquier dirección desconocida. |
+| `ruteo.prueba.ts` | Las ocho rutas, la consulta ignorada, la caída a bienvenida ante cualquier dirección desconocida, y qué pantallas cuentan como progreso. |
 
 No hay pruebas de componentes. La lógica que importa está en `dominio/`, que
 no importa React justamente para poder probarse así.
@@ -43,6 +46,7 @@ Lo que no se automatiza y hay que mirar antes de una sesión con un cliente.
       `Sacá N para seguir` y no deja avanzar.
 - [ ] Se puede continuar con cero, con la confirmación suave.
 - [ ] Volver del segundo mazo al primero no pierde lo elegido.
+- [ ] Cambiar de pantalla empieza arriba, no en la mitad de la página.
 - [ ] Cerrar la carta abierta devuelve a la grilla en la misma posición de
       barrido.
 
@@ -50,6 +54,10 @@ Lo que no se automatiza y hay que mirar antes de una sesión con un cliente.
 
 - [ ] Recargar en cualquier punto devuelve al mismo lugar con la misma
       selección.
+- [ ] Volver a abrir el enlace pelado con una selección a medias ofrece
+      `Seguir donde quedaste`, y el botón **no desaparece** después de un
+      instante.
+- [ ] Configuración vuelve exactamente a la pantalla desde la que se abrió.
 - [ ] Bloquear el teléfono y volver no pierde nada.
 - [ ] En navegación privada la aplicación **funciona igual**, aunque no
       recuerde entre pestañas.
@@ -67,6 +75,9 @@ Lo que no se automatiza y hay que mirar antes de una sesión con un cliente.
 - [ ] En un navegador sin `navigator.share`, la imagen se descarga.
 - [ ] Los comodines aparecen en el texto y en la imagen tal como se
       escribieron.
+- [ ] **Peor caso de la imagen:** consigna de 140 caracteres sin espacios,
+      cinco por mazo y tres palabras propias de 40 letras. Nada se sale del
+      lienzo ni se mete debajo del pie de marca.
 
 ### Apariencia
 

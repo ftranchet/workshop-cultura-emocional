@@ -6,12 +6,19 @@ import {
   URL_DINAMIC,
   VERSION_APP,
 } from "../dominio/constantes";
-import { rutaDePaso, type Ruta } from "../dominio/ruteo";
+import type { Ruta } from "../dominio/ruteo";
 import { useApp } from "../estado/contexto";
 
 /** Configuración. Accesible desde cualquier pantalla. */
-export default function Config({ ir }: { ir: (ruta: Ruta) => void }) {
-  const { trato, elegirTrato, tema, elegirTema, seleccion, borrarDatos } = useApp();
+export default function Config({
+  ir,
+  volverA,
+}: {
+  ir: (ruta: Ruta) => void;
+  /** La pantalla desde la que se abrió Configuración. */
+  volverA: Ruta;
+}) {
+  const { trato, elegirTrato, tema, elegirTema, borrarDatos } = useApp();
   const [confirmando, setConfirmando] = useState(false);
 
   return (
@@ -19,7 +26,7 @@ export default function Config({ ir }: { ir: (ruta: Ruta) => void }) {
       <div className="flex items-center gap-2">
         <button
           type="button"
-          onClick={() => ir(rutaDePaso(seleccion.paso))}
+          onClick={() => ir(volverA)}
           aria-label="Volver"
           className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-tinta hover:bg-papel-hundido"
         >
