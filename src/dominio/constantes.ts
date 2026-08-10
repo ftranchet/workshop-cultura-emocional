@@ -19,6 +19,15 @@ export const VERSION_APP: string =
 export const FECHA_BUILD: string =
   typeof __FECHA_BUILD__ === "string" ? __FECHA_BUILD__ : "";
 
+/**
+ * Color de la barra del navegador, por tema. Están repetidos en el script de
+ * index.html, que corre antes de que exista un módulo que importar.
+ */
+export const COLOR_BARRA = {
+  claro: "#FBF9F5",
+  oscuro: "#141312",
+} as const;
+
 export const MAX_CONSIGNA = 140;
 export const MAX_COMODIN = 40;
 export const MAX_COMODINES_POR_MAZO = 3;

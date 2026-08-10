@@ -10,8 +10,10 @@ import {
 import {
   borrarTodo,
   escribirSeleccion,
+  escribirTema,
   escribirTrato,
   leerSeleccion,
+  leerTema,
   leerTrato,
   marcarPistaVista,
   normalizarComodin,
@@ -28,14 +30,19 @@ import type {
   Maximo,
   Paso,
   Seleccion,
+  Tema,
   Trato,
 } from "../dominio/tipos";
+import { useAplicarTema } from "./tema";
 
 type ValorContexto = {
   trato: Trato | null;
   /** Trato efectivo para renderizar antes de que la persona elija. */
   tratoEfectivo: Trato;
   elegirTrato: (trato: Trato) => void;
+
+  tema: Tema;
+  elegirTema: (tema: Tema) => void;
 
   seleccion: Seleccion;
   fijarConsigna: (consigna: string) => void;
@@ -91,10 +98,13 @@ function estadoInicial(): Seleccion {
 
 export function ProveedorApp({ children }: { children: ReactNode }) {
   const [trato, setTrato] = useState<Trato | null>(() => leerTrato());
+  const [tema, setTema] = useState<Tema>(() => leerTema());
   const [seleccion, setSeleccion] = useState<Seleccion>(estadoInicial);
   const [pistaPendiente, setPistaPendiente] = useState<boolean>(
     () => !pistaVista(),
   );
+
+  useAplicarTema(tema);
 
   useEffect(() => {
     escribirSeleccion(seleccion);
@@ -115,6 +125,11 @@ export function ProveedorApp({ children }: { children: ReactNode }) {
   const elegirTrato = useCallback((valor: Trato) => {
     setTrato(valor);
     escribirTrato(valor);
+  }, []);
+
+  const elegirTema = useCallback((valor: Tema) => {
+    setTema(valor);
+    escribirTema(valor);
   }, []);
 
   const fijarConsigna = useCallback(
@@ -230,6 +245,7 @@ export function ProveedorApp({ children }: { children: ReactNode }) {
     borrarTodo();
     setSeleccion(seleccionInicial());
     setTrato(null);
+    setTema("auto");
     setPistaPendiente(true);
   }, []);
 
@@ -245,6 +261,8 @@ export function ProveedorApp({ children }: { children: ReactNode }) {
       trato,
       tratoEfectivo,
       elegirTrato,
+      tema,
+      elegirTema,
       seleccion,
       fijarConsigna,
       fijarMax,
@@ -264,6 +282,8 @@ export function ProveedorApp({ children }: { children: ReactNode }) {
       trato,
       tratoEfectivo,
       elegirTrato,
+      tema,
+      elegirTema,
       seleccion,
       fijarConsigna,
       fijarMax,

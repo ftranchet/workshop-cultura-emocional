@@ -14,7 +14,7 @@ navegador. Cubren lo que puede romperse en silencio:
 | `emociones.prueba.ts` | Sesenta términos, treinta por mazo, sin identificadores repetidos, prefijo correcto, invariables coherentes, las tres palabras que están en los dos mazos, descripciones sin marca de género y de dos oraciones como máximo. Orden alfabético con `localeCompare('es')`, igual en las dos formas de trato. |
 | `compartir.prueba.ts` | El formato exacto del texto compartido, la omisión de la consigna vacía, la línea de distribución, el tamaño de palabra adaptativo. |
 | `enlace.prueba.ts` | Lectura de `c` y `n` antes y después del `#`, valores inválidos ignorados, recorte a 140 caracteres, ida y vuelta con `construirEnlace`. |
-| `almacenamiento.prueba.ts` | Que una selección guardada por otra versión se descarte en lugar de romper, que se tiren los identificadores inexistentes o de otro mazo, el límite de tres comodines por mazo. |
+| `almacenamiento.prueba.ts` | Que una selección guardada por otra versión se descarte en lugar de romper, que se tiren los identificadores inexistentes o de otro mazo, el límite de tres comodines por mazo, el tema guardado. |
 | `ruteo.prueba.ts` | Las ocho rutas, la consulta ignorada, la caída a bienvenida ante cualquier dirección desconocida. |
 
 No hay pruebas de componentes. La lógica que importa está en `dominio/`, que
@@ -53,7 +53,7 @@ Lo que no se automatiza y hay que mirar antes de una sesión con un cliente.
 - [ ] Bloquear el teléfono y volver no pierde nada.
 - [ ] En navegación privada la aplicación **funciona igual**, aunque no
       recuerde entre pestañas.
-- [ ] `Borrar mis datos` borra selección, trato e indicación.
+- [ ] `Borrar mis datos` borra selección, trato, indicación y apariencia.
 
 ### Compartir
 
@@ -68,10 +68,23 @@ Lo que no se automatiza y hay que mirar antes de una sesión con un cliente.
 - [ ] Los comodines aparecen en el texto y en la imagen tal como se
       escribieron.
 
+### Apariencia
+
+- [ ] Con el teléfono en oscuro, la aplicación abre oscura **sin destello
+      blanco**.
+- [ ] Forzar `Claro` con el sistema en oscuro sobrevive a una recarga, también
+      sin destello.
+- [ ] En `Automático`, cambiar el tema del sistema con la aplicación abierta
+      la cambia en el momento.
+- [ ] La imagen compartida sale clara en los dos temas.
+- [ ] Los dos mazos se siguen distinguiendo por temperatura y **no** por verde
+      y rojo.
+
 ### Modo mostrar
 
 - [ ] **Alguien lee las cartas desde metro y medio.** Con una persona real, a
       esa distancia.
+- [ ] En tema oscuro sale blanco sobre negro, y en claro negro sobre blanco.
 - [ ] Funciona horizontal y vertical.
 - [ ] Un toque en cualquier lado vuelve.
 

@@ -6,8 +6,12 @@ import { useApp } from "../estado/contexto";
  *
  * Existe por un requisito literal: que alguien lea tus cartas desde metro y
  * medio. Solo las palabras. Sin descripciones, sin botones, sin encabezado.
- * Máximo contraste —negro sobre blanco, no la paleta de la aplicación— y un
- * toque en cualquier lado vuelve.
+ * Máximo contraste —negro puro sobre blanco puro, o al revés en modo oscuro,
+ * nunca la paleta de la aplicación— y un toque en cualquier lado vuelve.
+ *
+ * En una sala a oscuras, blanco a pantalla completa encandila a quien lo
+ * sostiene y a quien lo mira: el máximo contraste es el del ambiente, no un
+ * color fijo.
  *
  * Los dos mazos se separan con una línea y no con un rótulo: un rótulo sería
  * texto que no es una palabra elegida y compite por el mismo espacio.
@@ -28,10 +32,10 @@ export default function Mostrar({ ir }: { ir: (ruta: Ruta) => void }) {
         : "clamp(2.5rem, 6.5vw, 3rem)";
 
   return (
-    <div className="relative flex min-h-dvh w-full flex-col justify-center gap-6 bg-white px-5 py-8">
+    <div className="relative flex min-h-dvh w-full flex-col justify-center gap-6 bg-mostrar-fondo px-5 py-8">
       <Lista palabras={deseadas} tamano={tamano} />
       {deseadas.length > 0 && noDeseadas.length > 0 ? (
-        <hr className="w-24 border-t-4 border-black" />
+        <hr className="w-24 border-t-4 border-mostrar-tinta" />
       ) : null}
       <Lista palabras={noDeseadas} tamano={tamano} />
 
@@ -54,7 +58,7 @@ function Lista({ palabras, tamano }: { palabras: string[]; tamano: string }) {
       {palabras.map((palabra) => (
         <li
           key={palabra}
-          className="font-extrabold leading-[1.1] text-black"
+          className="font-extrabold leading-[1.1] text-mostrar-tinta"
           style={{ fontSize: tamano }}
         >
           {palabra}

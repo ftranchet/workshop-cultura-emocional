@@ -4,6 +4,7 @@ import {
   recortarConsigna,
   seleccionInicial,
   validarSeleccion,
+  validarTema,
 } from "../almacenamiento";
 
 describe("validar la selección guardada", () => {
@@ -62,6 +63,24 @@ describe("validar la selección guardada", () => {
     });
     expect(validada?.comodines).toHaveLength(4);
     expect(validada?.comodines.filter((c) => c.mazo === "deseadas")).toHaveLength(3);
+  });
+});
+
+describe("tema guardado", () => {
+  it("acepta los tres valores", () => {
+    expect(validarTema("auto")).toBe("auto");
+    expect(validarTema("claro")).toBe("claro");
+    expect(validarTema("oscuro")).toBe("oscuro");
+  });
+
+  it("cae en automático ante cualquier otra cosa", () => {
+    // Automático es el valor por defecto: seguir al sistema es lo que quiere
+    // casi todo el mundo y es lo que hace la aplicación si no entiende lo
+    // que hay guardado.
+    expect(validarTema(null)).toBe("auto");
+    expect(validarTema("dark")).toBe("auto");
+    expect(validarTema(1)).toBe("auto");
+    expect(validarTema(undefined)).toBe("auto");
   });
 });
 

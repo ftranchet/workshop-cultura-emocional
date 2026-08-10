@@ -11,7 +11,7 @@ import { useApp } from "../estado/contexto";
 
 /** Configuración. Accesible desde cualquier pantalla. */
 export default function Config({ ir }: { ir: (ruta: Ruta) => void }) {
-  const { trato, elegirTrato, seleccion, borrarDatos } = useApp();
+  const { trato, elegirTrato, tema, elegirTema, seleccion, borrarDatos } = useApp();
   const [confirmando, setConfirmando] = useState(false);
 
   return (
@@ -70,6 +70,43 @@ export default function Config({ ir }: { ir: (ruta: Ruta) => void }) {
           </div>
           <p className="mt-2 text-sm text-tinta-suave">
             Es sobre cómo te escribe la aplicación. No guardamos ningún otro dato.
+          </p>
+        </section>
+
+        <hr className="my-8 border-linea" />
+
+        <section>
+          <h2 className="text-sm font-bold uppercase tracking-wide text-tinta-suave">
+            Apariencia
+          </h2>
+          <div className="mt-3 grid grid-cols-3 gap-2">
+            {(
+              [
+                ["auto", "Automático"],
+                ["claro", "Claro"],
+                ["oscuro", "Oscuro"],
+              ] as const
+            ).map(([valor, nombre]) => (
+              <button
+                key={valor}
+                type="button"
+                onClick={() => elegirTema(valor)}
+                aria-pressed={tema === valor}
+                className={
+                  "min-h-14 rounded-xl border-2 px-2 text-sm font-bold transition-colors duration-150 " +
+                  (tema === valor
+                    ? "border-tinta bg-papel-hundido text-tinta"
+                    : "border-borde-control bg-papel text-tinta-suave")
+                }
+              >
+                {nombre}
+              </button>
+            ))}
+          </div>
+          <p className="mt-2 text-sm text-tinta-suave">
+            Automático sigue lo que tenga configurado tu teléfono. La imagen
+            que compartís se genera siempre clara, para que quince mensajes en
+            el mismo chat se vean iguales.
           </p>
         </section>
 

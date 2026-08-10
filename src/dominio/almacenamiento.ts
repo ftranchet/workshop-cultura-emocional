@@ -1,10 +1,12 @@
 import { MAX_COMODIN, MAX_COMODINES_POR_MAZO, MAX_CONSIGNA } from "./constantes";
 import { idsValidos } from "./emociones";
-import type { Comodin, Mazo, Maximo, Paso, Seleccion, Trato } from "./tipos";
+import type { Comodin, Mazo, Maximo, Paso, Seleccion, Tema, Trato } from "./tipos";
 
 export const CLAVE_TRATO = "dinamic.emociones.trato.v1";
 export const CLAVE_ACTUAL = "dinamic.emociones.actual.v1";
 export const CLAVE_PISTA = "dinamic.emociones.pista.v1";
+/** Repetida en el script de index.html, que corre antes de los módulos. */
+export const CLAVE_TEMA = "dinamic.emociones.tema.v1";
 
 /**
  * En navegación privada de algunos navegadores el almacenamiento falla.
@@ -50,6 +52,24 @@ export function leerTrato(): Trato | null {
 
 export function escribirTrato(trato: Trato): void {
   escribirCrudo(CLAVE_TRATO, trato);
+}
+
+/* ------------------------------------------------------------------- tema */
+
+export function validarTema(valor: unknown): Tema {
+  return valor === "claro" || valor === "oscuro" || valor === "auto"
+    ? valor
+    : "auto";
+}
+
+export function leerTema(): Tema {
+  return validarTema(leerCrudo(CLAVE_TEMA));
+}
+
+export function escribirTema(tema: Tema): void {
+  // `auto` es el valor por defecto: no se guarda, se borra.
+  if (tema === "auto") borrarCrudo(CLAVE_TEMA);
+  else escribirCrudo(CLAVE_TEMA, tema);
 }
 
 /* ------------------------------------------------------------------ pista */
@@ -174,4 +194,5 @@ export function borrarTodo(): void {
   borrarCrudo(CLAVE_ACTUAL);
   borrarCrudo(CLAVE_TRATO);
   borrarCrudo(CLAVE_PISTA);
+  borrarCrudo(CLAVE_TEMA);
 }

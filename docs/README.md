@@ -36,3 +36,4 @@ Registro corto de las decisiones que costaría revertir. Una por archivo.
 - [0004 — Aplicación web progresiva con actualización automática](decisiones/0004-pwa-actualizacion-automatica.md)
 - [0005 — Sin linter: tipos y pruebas](decisiones/0005-sin-linter.md)
 - [0006 — Interpretaciones y desvíos del PRD](decisiones/0006-desvios-del-prd.md)
+- [0007 — Modo oscuro](decisiones/0007-modo-oscuro.md)

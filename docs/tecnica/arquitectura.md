@@ -24,6 +24,7 @@ src/
   estado/
     contexto.tsx            el único estado compartido
     ruta.ts                 hook de ruteo por hash
+    tema.ts                 resuelve claro/oscuro y lo estampa en <html>
   componentes/
     Carta.tsx  GrillaCartas.tsx  CartaAbierta.tsx  Contador.tsx
     Bandeja.tsx  CartaComodin.tsx  Confirmacion.tsx  Boton.tsx
@@ -45,8 +46,9 @@ duplicaría la parte difícil.
 
 ## Estado
 
-Un solo contexto (`estado/contexto.tsx`) con dos cosas: la preferencia de
-trato y la selección en curso. Todo lo demás es local a la pantalla.
+Un solo contexto (`estado/contexto.tsx`) con tres cosas: la preferencia de
+trato, la de apariencia y la selección en curso. Todo lo demás es local a la
+pantalla.
 
 ```ts
 type Seleccion = {
@@ -77,6 +79,7 @@ grilla se ve igual en todos los teléfonos de la sala.
 | `dinamic.emociones.trato.v1` | `"m"` o `"f"` |
 | `dinamic.emociones.actual.v1` | objeto `Seleccion` |
 | `dinamic.emociones.pista.v1` | `"1"` cuando ya se mostró la indicación de un solo uso |
+| `dinamic.emociones.tema.v1` | `"claro"` u `"oscuro"`. Ausente significa automático |
 | `dinamic.emociones.historial.v1` | reservada — [v2] |
 
 Toda lectura pasa por `almacenamiento.ts`, valida `version` y descarta lo que
@@ -135,6 +138,14 @@ caché no se entera hasta que el trabajador se renueve.
 
 `start_url` y `scope` son iguales a la ruta base. Si no, el trabajador de
 servicio registra fuera de alcance y la aplicación no funciona sin conexión.
+
+## Apariencia
+
+Los dos temas son el mismo diseño con otros valores: `estilos.css` tiene un
+único bloque `:root[data-tema="oscuro"]` con quince variables y ningún
+componente sabe que existe un segundo tema. El detalle y lo que
+deliberadamente **no** cambia —la imagen compartida— están en la
+[decisión 0007](../decisiones/0007-modo-oscuro.md).
 
 ## Una sola dirección escrita
 

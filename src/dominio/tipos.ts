@@ -9,6 +9,16 @@ export type Trato = "m" | "f";
 /** Los dos mazos. No hay más y no va a haber más. */
 export type Mazo = "deseadas" | "noDeseadas";
 
+/**
+ * Apariencia. `auto` sigue la preferencia del sistema, que es lo que quiere
+ * casi todo el mundo; las otras dos existen para el teléfono que quedó en
+ * claro dentro de una sala a oscuras, o al revés.
+ */
+export type Tema = "auto" | "claro" | "oscuro";
+
+/** El tema una vez resuelto: lo que termina en `data-tema`. */
+export type TemaResuelto = "claro" | "oscuro";
+
 /** Máximo de palabras por mazo. Lo elige quien facilita, no el producto. */
 export type Maximo = 3 | 5;
 

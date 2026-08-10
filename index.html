@@ -7,7 +7,41 @@
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
     <meta name="theme-color" content="#FBF9F5" />
-    <meta name="color-scheme" content="light" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      /*
+        Resuelve el tema antes del primer pintado. Sin esto, abrir la
+        aplicación en una sala a oscuras empieza con un destello blanco.
+
+        Deja `data-tema` siempre resuelto —"claro" u "oscuro", nunca "auto"—,
+        que es lo que permite que estilos.css tenga un solo bloque oscuro en
+        vez de una copia dentro de una consulta de medios.
+
+        Los dos colores están repetidos en src/dominio/constantes.ts: acá no
+        se puede importar nada todavía.
+      */
+      (function () {
+        try {
+          var elegido = null;
+          try {
+            elegido = localStorage.getItem("dinamic.emociones.tema.v1");
+          } catch (e) {
+            /* navegación privada: se sigue con la preferencia del sistema */
+          }
+          var tema =
+            elegido === "claro" || elegido === "oscuro"
+              ? elegido
+              : window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "oscuro"
+                : "claro";
+          document.documentElement.setAttribute("data-tema", tema);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.content = tema === "oscuro" ? "#141312" : "#FBF9F5";
+        } catch (e) {
+          /* si algo falla, queda el tema claro */
+        }
+      })();
+    </script>
     <meta
       name="description"
       content="Elegí emociones que querés sentir y emociones que no, y compartilas con tu equipo. Una herramienta de DINAMIC."

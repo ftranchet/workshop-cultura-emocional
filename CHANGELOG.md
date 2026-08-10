@@ -2,6 +2,28 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## [1.1.0] — 2026-08-10
+
+### Agregado
+
+- Modo oscuro. Sigue la preferencia del sistema y se puede forzar desde
+  Configuración: Automático · Claro · Oscuro. El tema se resuelve antes del
+  primer pintado, así que abrir la aplicación en una sala a oscuras no
+  empieza con un destello blanco.
+- El modo mostrar acompaña el tema: blanco sobre negro en oscuro, negro sobre
+  blanco en claro.
+
+### Corregido
+
+- Los bordes de las fichas de la bandeja en tema claro no llegaban al mínimo
+  de 3:1 sobre el fondo que pide el PRD. `--color-arena-borde` y
+  `--color-frio-borde` se oscurecieron.
+
+### Sin cambios, a propósito
+
+- La imagen que se comparte se sigue generando clara en los dos temas: es un
+  artefacto que va a un chat de trabajo donde se juntan las de todos.
+
 ## [1.0.0] — 2026-08-09
 
 Primera versión. Cubre las etapas 1 a 5 del
