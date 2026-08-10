@@ -127,7 +127,7 @@ export default function Config({
           <p className="mt-2 leading-relaxed text-tinta">
             En DINAMIC ayudamos a las personas y organizaciones a crecer de
             manera sostenida aplicando metodologías y herramientas en los campos
-            de la estrategia, cultura, procesos y tecnología. Esta herramienta
+            de la estrategia, cultura, procesos y tecnología. Esta aplicación
             es una de las que usamos en nuestros encuentros.
           </p>
           <a
